@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Found / Lost — Campus Lost & Found</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-mark">F</span>
+            <span>found / lost</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#browse">Browse</a>
+            <a href="#how-it-works">How it works</a>
+            <button class="report-btn" onclick="openModal()">
+                + Report item
+            </button>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-left">
+
+                <p class="eyebrow">
+                    CAMPUS LOST & FOUND · 2026
+                </p>
+
+                <h1>
+                    Lost something?<br>
+                    <em>Let's find it.</em>
+                </h1>
+
+                <p class="hero-description">
+                    A small campus network for the things that
+                    disappear between lectures, libraries and
+                    lab benches.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button class="primary-btn" onclick="openModal('lost')">
+                        I lost something
+                    </button>
+
+                    <button class="secondary-btn" onclick="openModal('found')">
+                        I found something
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-note">
+
+                <div class="note-pin"></div>
+
+                <p class="note-label">TODAY'S NOTE</p>
+
+                <h3>
+                    "Someone left a
+                    blue water bottle
+                    in Block C."
+                </h3>
+
+                <div class="note-footer">
+                    <span>BLOCK C</span>
+                    <span>23 SEP</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div>
+                <strong id="lostCount">24</strong>
+                <span>items reported lost</span>
+            </div>
+
+            <div>
+                <strong id="foundCount">18</strong>
+                <span>items found</span>
+            </div>
+
+            <div>
+                <strong>11</strong>
+                <span>items reunited</span>
+            </div>
+
+        </section>
+
+
+        <!-- BROWSE -->
+        <section class="browse" id="browse">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">THE BOARD</p>
+
+                    <h2>
+                        Things looking<br>
+                        for their people.
+                    </h2>
+                </div>
+
+                <p class="section-description">
+                    Browse recent reports from around campus.
+                    A potential match may already be waiting.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-row">
+
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search wallet, calculator, bottle..."
+                        onkeyup="searchItems()"
+                    >
+                </div>
+
+
+                <div class="filters">
+
+                    <button
+                        class="filter active"
+                        onclick="filterItems('all', this)">
+                        All
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterItems('lost', this)">
+                        Lost
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterItems('found', this)">
+                        Found
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ITEMS -->
+            <div class="items-grid" id="itemsGrid">
+
+                <!-- ITEM 1 -->
+                <article
+                    class="item-card"
+                    data-type="lost"
+                    data-name="black wallet">
+
+                    <div class="item-image wallet">
+                        <span>01</span>
+                    </div>
+
+                    <div class="item-content">
+
+                        <div class="item-top">
+                            <span class="status lost">LOST</span>
+                            <span class="date">23 SEP</span>
+                        </div>
+
+                        <h3>Black leather wallet</h3>
+
+                        <p>
+                            Small blue sticker on the inside.
+                            Possibly left near the library.
+                        </p>
+
+                        <div class="item-location">
+                            <span>↳</span>
+                            Central Library
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ITEM 2 -->
+                <article
+                    class="item-card"
+                    data-type="found"
+                    data-name="casio calculator">
+
+                    <div class="item-image calculator">
+                        <span>02</span>
+                    </div>
+
+                    <div class="item-content">
+
+                        <div class="item-top">
+                            <span class="status found">FOUND</span>
+                            <span class="date">23 SEP</span>
+                        </div>
+
+                        <h3>Casio calculator</h3>
+
+                        <p>
+                            Black scientific calculator.
+                            Has initials written on the back.
+                        </p>
+
+                        <div class="item-location">
+                            <span>↳</span>
+                            CSE Lab 2
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ITEM 3 -->
+                <article
+                    class="item-card"
+                    data-type="found"
+                    data-name="blue water bottle">
+
+                    <div class="item-image bottle">
+                        <span>03</span>
+                    </div>
+
+                    <div class="item-content">
+
+                        <div class="item-top">
+                            <span class="status found">FOUND</span>
+                            <span class="date">22 SEP</span>
+                        </div>
+
+                        <h3>Blue water bottle</h3>
+
+                        <p>
+                            Steel bottle with a small
+                            mountain sticker.
+                        </p>
+
+                        <div class="item-location">
+                            <span>↳</span>
+                            Block C
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ITEM 4 -->
+                <article
+                    class="item-card"
+                    data-type="lost"
+                    data-name="white earbuds">
+
+                    <div class="item-image earbuds">
+                        <span>04</span>
+                    </div>
+
+                    <div class="item-content">
+
+                        <div class="item-top">
+                            <span class="status lost">LOST</span>
+                            <span class="date">21 SEP</span>
+                        </div>
+
+                        <h3>White earbuds</h3>
+
+                        <p>
+                            Charging case has a tiny
+                            scratch near the hinge.
+                        </p>
+
+                        <div class="item-location">
+                            <span>↳</span>
+                            Cafeteria
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MATCH SECTION -->
+        <section class="match-section">
+
+            <div class="match-intro">
+
+                <p class="eyebrow">THE INTERESTING PART</p>
+
+                <h2>
+                    We look for<br>
+                    <em>connections.</em>
+                </h2>
+
+                <p>
+                    Instead of making you scroll through every
+                    report, Found / Lost compares descriptions,
+                    locations and dates to surface possible matches.
+                </p>
+
+                <button class="primary-btn" onclick="runMatch()">
+                    Find potential matches →
+                </button>
+
+            </div>
+
+
+            <div class="match-card" id="matchCard">
+
+                <div class="match-header">
+                    <span>AI-ASSISTED MATCH</span>
+                    <span>DEMO</span>
+                </div>
+
+                <div class="match-items">
+
+                    <div class="match-item">
+
+                        <span class="match-label">LOST</span>
+
+                        <h3>Black calculator</h3>
+
+                        <p>
+                            CSE Lab 2 · 23 Sep
+                        </p>
+
+                    </div>
+
+
+                    <div class="match-symbol">
+                        +
+                    </div>
+
+
+                    <div class="match-item">
+
+                        <span class="match-label">FOUND</span>
+
+                        <h3>Casio calculator</h3>
+
+                        <p>
+                            CSE Lab 2 · 23 Sep
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="match-result">
+
+                    <div>
+                        <span>MATCH SCORE</span>
+                        <strong id="matchScore">—</strong>
+                    </div>
+
+                    <div class="match-reasons">
+
+                        <span>✓ Same location</span>
+                        <span>✓ Same date</span>
+                        <span>✓ Similar item</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how" id="how-it-works">
+
+            <p class="eyebrow">THREE SMALL STEPS</p>
+
+            <h2>
+                From "oh no" to<br>
+                "found it."
+            </h2>
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <span>01</span>
+
+                    <h3>Report</h3>
+
+                    <p>
+                        Tell the campus what you lost
+                        or found.
+                    </p>
+
+                </div>
+
+                <div class="step">
+
+                    <span>02</span>
+
+                    <h3>We compare</h3>
+
+                    <p>
+                        Our matching system looks at
+                        item, place, date and description.
+                    </p>
+
+                </div>
+
+                <div class="step">
+
+                    <span>03</span>
+
+                    <h3>Verify</h3>
+
+                    <p>
+                        A possible owner verifies an
+                        identifying detail before claiming it.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- REPORT MODAL -->
+    <div class="modal-overlay" id="modal">
+
+        <div class="modal">
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+            <p class="eyebrow">NEW REPORT</p>
+
+            <h2>
+                What happened?
+            </h2>
+
+            <div class="report-type">
+
+                <button
+                    id="lostType"
+                    class="type-btn active"
+                    onclick="setReportType('lost')">
+                    I lost it
+                </button>
+
+                <button
+                    id="foundType"
+                    class="type-btn"
+                    onclick="setReportType('found')">
+                    I found it
+                </button>
+
+            </div>
+
+
+            <form onsubmit="submitReport(event)">
+
+                <label>
+                    Item name
+                    <input
+                        id="itemName"
+                        type="text"
+                        placeholder="e.g. Black wallet"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Where?
+                    <input
+                        id="itemLocation"
+                        type="text"
+                        placeholder="e.g. Central Library"
+                        required
+                    >
+                </label>
+
+                <label>
+                    What does it look like?
+                    <textarea
+                        id="itemDescription"
+                        placeholder="Add identifying details..."
+                        required
+                    ></textarea>
+                </label>
+
+                <button class="primary-btn full-btn">
+                    Submit report →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        <span>FOUND / LOST</span>
+
+        <span>
+            A student-built campus project
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
