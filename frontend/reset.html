@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f8; display: flex; justify-content: center; padding: 40px 16px; }
+    .box { background: #fff; padding: 28px; border-radius: 12px; width: 100%; max-width: 380px; box-shadow: 0 2px 12px rgba(0,0,0,.1); }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; box-sizing: border-box; font-size: 15px; }
+    button { background: #4b3fd4; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+    #msg { min-height: 20px; font-size: 14px; }
+    a { display: block; margin-top: 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Reset password</h2>
+    <p id="msg"></p>
+
+    <form id="requestForm">
+      <input type="email" id="email" placeholder="Your account email" required>
+      <button type="submit">Send reset link</button>
+    </form>
+
+    <form id="newForm" hidden>
+      <input type="password" id="pw1" placeholder="New password (min 6 characters)" required>
+      <input type="password" id="pw2" placeholder="Confirm new password" required>
+      <button type="submit">Save new password</button>
+    </form>
+
+    <a href="account.html">Back to login</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://nhggufrhsckmgfztfmcr.supabase.co";
+    const SUPABASE_ANON_KEY = "PASTE_YOUR_ANON_PUBLIC_KEY_HERE";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const msg = document.getElementById("msg");
+    const requestForm = document.getElementById("requestForm");
+    const newForm = document.getElementById("newForm");
+
+    function showNewPasswordForm() {
+      requestForm.hidden = true;
+      newForm.hidden = false;
+      msg.textContent = "Verified. Choose a new password.";
+    }
+
+    // Supabase reads the token from the link and fires this event
+    sb.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") showNewPasswordForm();
+    });
+
+    // Fallback in case the event fired before the listener attached
+    if (location.hash.includes("type=recovery")) showNewPasswordForm();
+
+    requestForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "Sending...";
+      const email = document.getElementById("email").value.trim();
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + "/reset.html"
+      });
+      msg.textContent = error ? "Error: " + error.message : "Check your email for the reset link.";
+    });
+
+    newForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("pw1").value;
+      const p2 = document.getElementById("pw2").value;
+      if (p1.length < 6) { msg.textContent = "Password must be at least 6 characters."; return; }
+      if (p1 !== p2) { msg.textContent = "Passwords do not match."; return; }
+      msg.textContent = "Saving...";
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) { msg.textContent = "Error: " + error.message; return; }
+      msg.textContent = "Password updated. Redirecting to login...";
+      await sb.auth.signOut();
+      setTimeout(() => { location.href = "account.html"; }, 2000);
+    });
+  </script>
+</body>
+</html>
