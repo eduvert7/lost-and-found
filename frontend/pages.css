@@ -1,0 +1,31 @@
+/* Extra styles for account.html / dashboard.html. Reuses variables from style.css. */
+.page { padding: 70px 10% 100px; min-height: 70vh; }
+.page h1 { font-size: 56px; line-height: 1; margin: 14px 0 30px; letter-spacing: -1px; }
+.page h2 { font-size: 30px; margin: 55px 0 18px; }
+.auth-card { max-width: 440px; background: var(--paper); border: 1px solid var(--line); padding: 36px; margin-top: 10px; }
+.auth-card .report-type { margin-bottom: 22px; }
+.msg { margin-top: 14px; font-size: 13px; min-height: 18px; }
+.msg.error { color: #a23b2a; } .msg.ok { color: #4b5944; }
+.summary { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; gap: 10px; }
+.summary div { display: flex; flex-direction: column; gap: 4px; }
+.summary strong { font-family: "Playfair Display", serif; font-size: 30px; font-weight: 500; }
+.summary span { font-size: 11px; color: var(--muted); }
+.panel { background: var(--paper); border: 1px solid var(--line); padding: 20px 22px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+.panel h3 { font-family: "Playfair Display", serif; font-size: 20px; font-weight: 500; }
+.panel p, .panel .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.panel .reasons { font-size: 11px; color: var(--muted); margin-top: 6px; display: flex; gap: 12px; flex-wrap: wrap; }
+.panel .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.score { font-family: "Playfair Display", serif; font-size: 34px; margin-right: 10px; }
+.empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+.badge { font-family: "DM Mono", monospace; font-size: 9px; padding: 4px 7px; background: #e5dfd2; color: var(--brown); text-transform: uppercase; }
+.badge.lost, .badge.rejected { background: #ead1c8; color: #784032; }
+.badge.potential_match, .badge.pending, .badge.info_requested { background: #f1e2a8; color: #6b5a1c; }
+.badge.claim_pending { background: #f4d6a8; color: #7a4d12; }
+.badge.reunited, .badge.accepted { background: #d3dccd; color: #4b5944; }
+.small-btn { padding: 8px 13px; font-size: 12px; border: 1px solid var(--brown); background: transparent; color: var(--brown); font-family: inherit; cursor: pointer; }
+.small-btn.solid { background: var(--brown); color: var(--cream); }
+.note-box { background: #efe8d2; border-left: 3px solid var(--yellow); padding: 10px 12px; font-size: 12px; margin-top: 10px; max-width: 520px; }
+.disclaimer { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+.modal h2 { font-size: 34px; margin: 12px 0 8px; }
+@media (max-width: 900px) { .summary { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .page { padding: 50px 7%; } .page h1 { font-size: 40px; } .summary { grid-template-columns: repeat(2, 1fr); } }

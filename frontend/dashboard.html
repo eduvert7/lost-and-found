@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My dashboard — Found / Lost</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<nav class="navbar">
+    <a class="logo" href="index.html" style="text-decoration:none;color:inherit"><span class="logo-mark">F</span><span>found / lost</span></a>
+    <div class="nav-links"><a href="index.html">Home</a><button class="report-btn" id="logout">Log out</button></div>
+</nav>
+<main class="page">
+    <p class="eyebrow">MY DASHBOARD</p>
+    <h1>Your <em>activity.</em></h1>
+    <p class="msg error" id="error"></p>
+    <div class="summary" id="summary"></div>
+
+    <h2>Potential matches for your lost items</h2>
+    <p class="disclaimer">A match score does not prove ownership. Claim an item by giving a detail that is not in the public listing.</p>
+    <div id="matches"></div>
+
+    <h2>Claims to review (items you found)</h2>
+    <div id="review"></div>
+
+    <h2>Your claims</h2>
+    <div id="claims"></div>
+
+    <h2>Your reports</h2>
+    <div id="reports"></div>
+</main>
+
+<div class="modal-overlay" id="modal"><div class="modal">
+    <button class="close-btn" id="closeModal">×</button>
+    <p class="eyebrow" id="mEyebrow">OWNERSHIP CLAIM</p>
+    <h2 id="mTitle">Prove it’s yours</h2>
+    <p class="disclaimer" id="mSub"></p>
+    <form id="claimForm">
+        <label>Identifying detail (not shown publicly)
+            <textarea id="cDetails" placeholder="e.g. small tear inside the wallet"></textarea></label>
+        <label>Proof (optional — photo, receipt or PDF, max 5 MB)
+            <input id="cFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label>
+        <button class="primary-btn full-btn" id="cSubmit">Submit claim →</button>
+    </form>
+    <p class="msg" id="cMsg"></p>
+</div></div>
+
+<footer><span>FOUND / LOST</span><span>A student-built campus project</span></footer>
+<script src="shared.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

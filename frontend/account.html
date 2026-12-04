@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in — Found / Lost</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<nav class="navbar">
+    <a class="logo" href="index.html" style="text-decoration:none;color:inherit"><span class="logo-mark">F</span><span>found / lost</span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></div>
+</nav>
+<main class="page">
+    <p class="eyebrow">STUDENT ACCOUNT</p>
+    <h1 id="title">Welcome <em>back.</em></h1>
+    <div class="auth-card">
+        <div class="report-type">
+            <button class="type-btn active" id="tabLogin" type="button">Log in</button>
+            <button class="type-btn" id="tabSignup" type="button">Sign up</button>
+        </div>
+        <form id="authForm">
+            <label id="nameRow" hidden>Full name<input id="fullName" type="text" autocomplete="name"></label>
+            <label id="rollRow" hidden>Roll number<input id="roll" type="text" placeholder="e.g. 2500330100238"></label>
+            <label>College e-mail<input id="email" type="email" required autocomplete="email"></label>
+            <label>Password<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+            <button class="primary-btn full-btn" id="submitBtn">Log in →</button>
+        </form>
+        <p class="msg" id="msg"></p>
+    </div>
+</main>
+<footer><span>FOUND / LOST</span><span>A student-built campus project</span></footer>
+<script src="shared.js"></script>
+<script>
+let mode = "login";
+const $ = id => document.getElementById(id);
+function setMode(m) {
+    mode = m;
+    $("tabLogin").classList.toggle("active", m === "login");
+    $("tabSignup").classList.toggle("active", m === "signup");
+    $("nameRow").hidden = $("rollRow").hidden = m === "login";
+    $("fullName").required = m === "signup";
+    $("submitBtn").textContent = m === "login" ? "Log in →" : "Create account →";
+    $("msg").textContent = "";
+}
+$("tabLogin").onclick = () => setMode("login");
+$("tabSignup").onclick = () => setMode("signup");
+if (Auth.token) location.href = "dashboard.html";
+
+$("authForm").onsubmit = async e => {
+    e.preventDefault();
+    const msg = $("msg"); msg.className = "msg"; msg.textContent = "Please wait…";
+    const email = $("email").value.trim(), password = $("password").value;
+    try {
+        if (mode === "signup") {
+            await api("/api/auth/signup", { method: "POST", body: JSON.stringify({
+                email, password, full_name: $("fullName").value.trim(), roll_number: $("roll").value.trim() }) });
+        }
+        const s = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+        Auth.save(s.access_token, $("fullName").value.trim() || email);
+        location.href = "dashboard.html";
+    } catch (err) { msg.className = "msg error"; msg.textContent = err.message; }
+};
+</script>
+</body>
+</html>
