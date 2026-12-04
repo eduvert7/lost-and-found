@@ -1,5 +1,5 @@
 /* shared.js - API address, login state and fetch helper used by every page. */
-const PRODUCTION_API = "https://YOUR-APP-NAME.onrender.com";   // <- paste your Render URL here (no trailing slash)
+const PRODUCTION_API = "https://lost-and-found-ba2s.onrender.com";   // <- paste your Render URL here (no trailing slash)
 const API_BASE = ["localhost", "127.0.0.1"].includes(location.hostname)
     ? "http://127.0.0.1:5000"        // running locally with Live Server
     : PRODUCTION_API;                // running on Netlify
